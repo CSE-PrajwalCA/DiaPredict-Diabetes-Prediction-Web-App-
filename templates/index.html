@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Diabetes Prediction</h2>
+    <form method="POST" action="/predict">
+        <div class="form-group">
+            <label for="pregnancies">Pregnancies:</label>
+            <input type="number" name="pregnancies" id="pregnancies" required>
+        </div>
+        <div class="form-group">
+            <label for="glucose">Glucose:</label>
+            <input type="number" name="glucose" id="glucose" required>
+        </div>
+        <div class="form-group">
+            <label for="blood_pressure">Blood Pressure:</label>
+            <input type="number" name="blood_pressure" id="blood_pressure" required>
+        </div>
+        <div class="form-group">
+            <label for="skin_thickness">Skin Thickness:</label>
+            <input type="number" name="skin_thickness" id="skin_thickness" required>
+        </div>
+        <div class="form-group">
+            <label for="insulin">Insulin:</label>
+            <input type="number" name="insulin" id="insulin" required>
+        </div>
+        <div class="form-group">
+            <label for="bmi">BMI:</label>
+            <input type="number" name="bmi" id="bmi" required>
+        </div>
+        <div class="form-group">
+            <label for="diabetes_pedigree_function">Diabetes Pedigree Function:</label>
+            <input type="number" name="diabetes_pedigree_function" id="diabetes_pedigree_function" required>
+        </div>
+        <div class="form-group">
+            <label for="age">Age:</label>
+            <input type="number" name="age" id="age" required>
+        </div>
+        <button type="submit">Predict</button>
+    </form>
+
+    <div class="result">
+        {% if prediction_text %}
+            <p>{{ prediction_text }}</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
+
